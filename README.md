@@ -38,6 +38,8 @@ Collection of HTML/CSS solutions for [CSSBattle](https://cssbattle.dev/) targets
 
 ## Usage & Viewing
 
+- **Gallery Index**: Open [index.html](index.html) directly in your browser (or via any static server) to browse, filter, search, and inspect all 29 visualizations at `400x300px` without duplicating any solution code.
+- **Netlify Deployment**: Connect the repository in Netlify (or deploy with Netlify CLI) using [netlify.toml](netlify.toml); it is preconfigured to run `node --test tests/gallery.test.cjs`, preserve raw quirks-mode fragments via `skip_processing = true`, allow same-origin iframe previews, and return `404` for `/tests/*`.
 - **In CSSBattle**: Copy the contents of any `.html` file and paste it directly into the corresponding target editor on [cssbattle.dev](https://cssbattle.dev/).
 - **Locally in a browser**: Open any `.html` file directly in your browser and set the viewport size (for example, via DevTools device toolbar) to `400x300px`.
 
@@ -46,4 +48,5 @@ Collection of HTML/CSS solutions for [CSSBattle](https://cssbattle.dev/) targets
 ## Adding New Solutions
 
 1. Place new solutions under `<battle>/<target_name>.html` using lowercase `snake_case` filenames.
-2. Add the new file link to the solutions table in [README.md](README.md).
+2. Add the new entry to `SOLUTIONS` in [gallery.js](gallery.js) and link it in the solutions table above.
+3. Run `node --test tests/gallery.test.cjs` to verify filesystem parity and gallery helpers.

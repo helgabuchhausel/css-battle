@@ -1,0 +1,28 @@
+[build]
+  publish = "."
+  command = "node --test tests/gallery.test.cjs"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Preserve raw CSSBattle HTML fragments byte-for-byte; post-processing or
+# HTML/CSS minification can break quirks-mode rules (e.g. unitless lengths).
+[build.processing]
+  skip_processing = true
+
+[build.processing.html]
+  pretty_urls = false
+
+[[redirects]]
+  from = "/tests/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'self'; frame-ancestors 'self'"

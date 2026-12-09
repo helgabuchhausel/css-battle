@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSS Battle Gallery</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d1017'/%3E%3Crect x='6' y='6' width='12' height='12' rx='2' fill='%2360a5fa'/%3E%3Ccircle cx='20' cy='20' r='6' fill='%23f59e0b'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="gallery.css" />
+    <script src="gallery.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <div class="header-top">
+          <div class="title-group">
+            <h1>CSS Battle Gallery</h1>
+            <p class="subtitle">
+              Live 400&times;300 previews loaded directly from each existing solution file.
+            </p>
+          </div>
+          <div class="controls-row">
+            <span id="result-count" class="count-badge" aria-live="polite">
+              29 visualizations
+            </span>
+            <div class="search-wrap">
+              <input
+                id="search-input"
+                class="search-input"
+                type="search"
+                placeholder="Search title, battle, path… (/)"
+                aria-label="Search visualizations"
+                autocomplete="off"
+              />
+              <button
+                id="clear-search"
+                class="clear-search"
+                type="button"
+                aria-label="Clear search"
+                hidden
+              >
+                &times;
+              </button>
+            </div>
+          </div>
+        </div>
+        <nav id="battle-filters" class="filter-nav" aria-label="Filter by battle"></nav>
+      </header>
+
+      <noscript>
+        <div class="noscript-banner">
+          JavaScript is required to render the filterable gallery grid. Open any solution file
+          directly via the paths listed in <code>README.md</code>.
+        </div>
+      </noscript>
+
+      <main>
+        <section id="gallery-grid" class="gallery-grid" aria-label="Visualizations"></section>
+        <div id="empty-state" class="empty-state" hidden>
+          <p>No visualizations match your current filter or search query.</p>
+          <button id="reset-filters" class="reset-btn" type="button">Reset filters</button>
+        </div>
+      </main>
+    </div>
+
+    <dialog id="inspect-dialog" class="inspect-dialog" aria-labelledby="modal-title">
+      <div class="modal-body">
+        <div class="modal-header">
+          <div class="modal-heading">
+            <h2 id="modal-title">Visualization</h2>
+            <span id="modal-battle" class="battle-badge"></span>
+          </div>
+          <button id="modal-close" class="modal-btn" type="button" aria-label="Close modal">
+            Close
+          </button>
+        </div>
+        <div class="modal-stage-wrap">
+          <div id="modal-stage" class="modal-stage"></div>
+        </div>
+        <p id="modal-description" class="modal-description"></p>
+        <p id="modal-path" class="modal-path"></p>
+        <div class="modal-actions">
+          <div class="modal-nav-group">
+            <button id="modal-prev" class="modal-btn" type="button">Previous</button>
+            <button id="modal-next" class="modal-btn" type="button">Next</button>
+          </div>
+          <a
+            id="modal-raw-link"
+            class="modal-btn"
+            href="#"
+            target="_blank"
+            rel="noopener"
+          >
+            Open raw file
+          </a>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
